@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitTrack Pro — Personal Fitness & Wellness Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">FT</div>
+          <div class="brand-text">
+            <span class="brand-title">FitTrack Pro</span>
+            <span class="brand-subtitle">Wellness Dashboard</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-target="overview">
+            <span class="nav-dot"></span>
+            <span>Daily Overview</span>
+          </button>
+          <button class="nav-item" data-target="activity">
+            <span class="nav-dot"></span>
+            <span>Activity Log</span>
+          </button>
+          <button class="nav-item" data-target="meals">
+            <span class="nav-dot"></span>
+            <span>Meal Planner</span>
+          </button>
+          <button class="nav-item" data-target="insights">
+            <span class="nav-dot"></span>
+            <span>Insights & Summary</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="clock">
+            <span class="clock-label">Live Clock</span>
+            <span class="clock-time" id="liveClock">--:--:--</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- Page 1: Daily Wellness Overview -->
+        <section class="page page-active" id="overview">
+          <header class="page-header">
+            <div>
+              <h2>Daily Wellness Overview</h2>
+              <p class="page-subtitle">
+                Today’s snapshot from your static wellness dataset and daily challenge.
+              </p>
+            </div>
+            <div class="page-meta">
+              <span id="overviewDate"></span>
+            </div>
+          </header>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-header">
+                <span>Steps Taken</span>
+                <span id="stepsLabel" class="pill pill-soft">Daily Goal</span>
+              </div>
+              <div class="card-body card-body-center">
+                <div class="circle-progress" data-type="steps">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="52"></circle>
+                    <circle
+                      class="progress"
+                      cx="60"
+                      cy="60"
+                      r="52"
+                      stroke-dasharray="327"
+                      stroke-dashoffset="327"
+                    ></circle>
+                  </svg>
+                  <div class="circle-content">
+                    <span id="stepsValue" class="circle-main">0</span>
+                    <span class="circle-label">steps</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span>Calories Burned</span>
+                <span id="caloriesLabel" class="pill pill-soft">Daily Goal</span>
+              </div>
+              <div class="card-body card-body-center">
+                <div class="circle-progress" data-type="calories">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="52"></circle>
+                    <circle
+                      class="progress"
+                      cx="60"
+                      cy="60"
+                      r="52"
+                      stroke-dasharray="327"
+                      stroke-dashoffset="327"
+                    ></circle>
+                  </svg>
+                  <div class="circle-content">
+                    <span id="caloriesValue" class="circle-main">0</span>
+                    <span class="circle-label">kcal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span>Water Intake</span>
+                <span id="waterLabel" class="pill pill-soft">Daily Goal</span>
+              </div>
+              <div class="card-body">
+                <div class="water-indicator">
+                  <div class="water-amount">
+                    <span id="waterValue">0</span>
+                    <span>of <span id="waterGoal">0</span> L</span>
+                  </div>
+                  <div class="bar-wrapper">
+                    <div class="bar-bg">
+                      <div id="waterBar" class="bar-fill"></div>
+                    </div>
+                    <span id="waterPercent" class="bar-label">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2 overview-secondary">
+            <div class="card">
+              <div class="card-header">
+                <span>Daily Challenge</span>
+                <span id="challengeStatusLabel" class="pill pill-soft">Not started</span>
+              </div>
+              <div class="card-body">
+                <p class="challenge-description">
+                  Hit today’s mixed goal to unlock bonus points and bragging rights.
+                </p>
+                <div class="challenge-grid">
+                  <div class="challenge-metric">
+                    <div class="challenge-label">Steps</div>
+                    <div class="challenge-value">
+                      <span id="challengeStepsTarget">0</span>
+                      <span class="challenge-sub">steps goal</span>
+                    </div>
+                  </div>
+                  <div class="challenge-metric">
+                    <div class="challenge-label">Distance</div>
+                    <div class="challenge-value">
+                      <span id="challengeDistanceTarget">0 km</span>
+                      <span class="challenge-sub">target</span>
+                    </div>
+                  </div>
+                  <div class="challenge-metric">
+                    <div class="challenge-label">Avg. Speed</div>
+                    <div class="challenge-value">
+                      <span id="challengeSpeedTarget">0 km/h</span>
+                      <span class="challenge-sub">target</span>
+                    </div>
+                  </div>
+                </div>
+                <button id="challengeCompleteBtn" class="btn btn-secondary challenge-btn" type="button">
+                  Mark Challenge as Completed
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span>Awards & Sharing</span>
+                <span id="challengePointsBadge" class="pill pill-soft">0 pts</span>
+              </div>
+              <div class="card-body">
+                <p class="challenge-description">
+                  Complete the daily challenge to earn points and share your run on social media.
+                </p>
+                <ul class="award-list">
+                  <li id="awardStatusText">Daily challenge not completed yet.</li>
+                </ul>
+                <button id="shareStatusBtn" class="btn btn-primary" type="button">
+                  Share Running Status
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 2: Activity Log -->
+        <section class="page" id="activity">
+          <header class="page-header">
+            <div>
+              <h2>Activity Log</h2>
+              <p class="page-subtitle">
+                Browse and extend your simulated daily activity list.
+              </p>
+            </div>
+            <div class="chip-group" id="activityFilters">
+              <button class="chip chip-active" data-filter="all">All</button>
+              <button class="chip" data-filter="morning">Morning</button>
+              <button class="chip" data-filter="afternoon">Afternoon</button>
+              <button class="chip" data-filter="evening">Evening</button>
+            </div>
+          </header>
+
+          <div class="layout-split">
+            <div class="card">
+              <div class="card-header">
+                <span>Logged Activities</span>
+                <span id="activityCount" class="pill pill-soft">0 items</span>
+              </div>
+              <div class="card-body scrollable">
+                <ul id="activityList" class="activity-list"></ul>
+                <p class="empty-state" id="activityEmpty">
+                  No activities match this filter yet.
+                </p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span>Add Activity</span>
+              </div>
+              <div class="card-body">
+                <form id="activityForm" novalidate>
+                  <div class="field">
+                    <label for="activityName">Activity Name</label>
+                    <input
+                      id="activityName"
+                      type="text"
+                      placeholder="e.g., Evening Run"
+                      required
+                    />
+                    <small class="field-error" data-for="activityName"></small>
+                  </div>
+                  <div class="field-inline">
+                    <div class="field">
+                      <label for="activityDuration">Duration (mins)</label>
+                      <input
+                        id="activityDuration"
+                        type="number"
+                        min="1"
+                        max="600"
+                        required
+                      />
+                      <small
+                        class="field-error"
+                        data-for="activityDuration"
+                      ></small>
+                    </div>
+                    <div class="field">
+                      <label for="activityCalories">Calories Burned</label>
+                      <input
+                        id="activityCalories"
+                        type="number"
+                        min="1"
+                        max="5000"
+                        required
+                      />
+                      <small
+                        class="field-error"
+                        data-for="activityCalories"
+                      ></small>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" type="submit">
+                    Add Activity
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 3: Meal Planner -->
+        <section class="page" id="meals">
+          <header class="page-header">
+            <div>
+              <h2>Meal Planner</h2>
+              <p class="page-subtitle">
+                Static meal tiles with dynamic calorie tracking and editing.
+              </p>
+            </div>
+            <div class="page-meta">
+              <span id="mealTotalCalories" class="pill pill-strong"
+                >0 kcal / day</span
+              >
+            </div>
+          </header>
+
+          <div class="grid-3">
+            <div class="card meal-card" data-meal="breakfast">
+              <div class="card-header">
+                <span>Breakfast</span>
+                <span class="pill pill-soft" data-meal-total="breakfast"
+                  >0 kcal</span
+                >
+              </div>
+              <div class="card-body">
+                <ul class="meal-list" data-meal-list="breakfast"></ul>
+                <form class="meal-form" data-meal-form="breakfast">
+                  <div class="field">
+                    <label>Item</label>
+                    <input type="text" name="label" required />
+                  </div>
+                  <div class="field">
+                    <label>Calories</label>
+                    <input type="number" name="calories" min="1" required />
+                  </div>
+                  <button class="btn btn-ghost" type="submit">Add</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card meal-card" data-meal="lunch">
+              <div class="card-header">
+                <span>Lunch</span>
+                <span class="pill pill-soft" data-meal-total="lunch"
+                  >0 kcal</span
+                >
+              </div>
+              <div class="card-body">
+                <ul class="meal-list" data-meal-list="lunch"></ul>
+                <form class="meal-form" data-meal-form="lunch">
+                  <div class="field">
+                    <label>Item</label>
+                    <input type="text" name="label" required />
+                  </div>
+                  <div class="field">
+                    <label>Calories</label>
+                    <input type="number" name="calories" min="1" required />
+                  </div>
+                  <button class="btn btn-ghost" type="submit">Add</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card meal-card" data-meal="dinner">
+              <div class="card-header">
+                <span>Dinner</span>
+                <span class="pill pill-soft" data-meal-total="dinner"
+                  >0 kcal</span
+                >
+              </div>
+              <div class="card-body">
+                <ul class="meal-list" data-meal-list="dinner"></ul>
+                <form class="meal-form" data-meal-form="dinner">
+                  <div class="field">
+                    <label>Item</label>
+                    <input type="text" name="label" required />
+                  </div>
+                  <div class="field">
+                    <label>Calories</label>
+                    <input type="number" name="calories" min="1" required />
+                  </div>
+                  <button class="btn btn-ghost" type="submit">Add</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 4: Insights & Summary -->
+        <section class="page" id="insights">
+          <header class="page-header">
+            <div>
+              <h2>Insights & Summary</h2>
+              <p class="page-subtitle">
+                Div-based visual trends from your simulated weekly data.
+              </p>
+            </div>
+            <div class="page-actions">
+              <button id="downloadSummary" class="btn btn-secondary">
+                Download Summary
+              </button>
+              <button id="resetDashboard" class="btn btn-danger">
+                Reset Dashboard
+              </button>
+            </div>
+          </header>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <span>Weekly Activities</span>
+              </div>
+              <div class="card-body">
+                <div class="bar-chart" id="weeklyActivitiesChart"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <span>Weekly Calories</span>
+              </div>
+              <div class="card-body">
+                <div class="bar-chart bar-chart-alt" id="weeklyCaloriesChart">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span>Rough Weekly Trend</span>
+              <span class="pill pill-soft">Hand-sketched vibe</span>
+            </div>
+            <div class="card-body">
+              <div class="rough-graph" id="roughGraphCanvas">
+                <div class="rough-graph-placeholder">loading graph...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body insights-note">
+              <p>
+                These insights are generated entirely on the client using static
+                demo data, demonstrating how a fully static dashboard can still
+                feel alive and interactive.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">Activity Added</h3>
+        </div>
+        <div class="modal-body">
+          <p id="modalMessage">Activity added successfully.</p>
+        </div>
+        <div class="modal-footer">
+          <button id="modalClose" class="btn btn-primary">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast for simulated download -->
+    <div id="toast" class="toast" aria-hidden="true">
+      <span id="toastMessage">Summary downloaded (simulated).</span>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
